@@ -1,0 +1,21 @@
+<!Doctype html>
+<html>
+    <body>
+        <button onclick="load()">Load Data</button>
+        <div id="result"></div>
+        <script>
+            function load(){
+                fetch("fetch.php")
+                .then(response=>response.json())
+                .then(data=>{
+                    let output="";
+                    data.forEach(function(user){
+                        output+=user.id+"-"+user.name+"-"+user.course+"<br>";
+                    });
+                    document.getElementById("result").innerHTML=output;
+                });
+            }
+        </script>
+    </body>
+
+</html>

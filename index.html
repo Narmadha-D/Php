@@ -1,0 +1,32 @@
+<html>
+    <head>
+        <title>Fetch example</title>
+    </head>
+    <body>
+       <h2>Student Data</h2>
+       <input type="text" id="name" placeholder="Enter Name"><br>
+       <input type="text" id="age" placeholder="enter age"><br>
+       <input type="text" id="mobile" placeholder="Enter Mobile"><br> 
+       <button onclick="sendData()">Get Data</button>
+       <script>
+        function sendData(){
+            let name=document.getElementById("name").value;
+            let age=document.getElementById("age").value;
+            let mobile=document.getElementById("mobile").value;
+            let data={name:name,age:age,mobile:mobile};
+            fetch("inserts_data.php",{
+                method:"POST",
+                headers:{
+                    "Content-Type":"application/x-www-form-urlencoded"},
+                    body:"first_name="+name+"&age="+age+"&mobile="+mobile    
+                })
+                .then(response=>response.text())
+                .then(data=>{alert(data); 
+                    getData(); 
+           
+        });
+    }
+        
+       </script>
+    </body>
+</html>

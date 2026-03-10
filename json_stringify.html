@@ -1,0 +1,20 @@
+<!Doctype html>
+<html>
+    <head>
+        <title>JSON Example</title>
+    </head>
+    <body>
+        <button onclick="convert()">Convert Json</button>
+        <script>
+            function convert(){
+                let student={
+                    name:"Narmadhaa",
+                    age:23,
+                    city:"chennai"//object->json
+                };
+                let json=JSON.stringify(student);
+                console.log(json);
+            }
+        </script>
+    </body>
+</html>

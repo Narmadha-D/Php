@@ -1,0 +1,66 @@
+<html>
+
+<head>
+    <title>Fetch data html</title>
+</head>
+
+<body>
+
+    <input type="text" id="age" placeholder="Enter age">
+    <button onclick="getData()">Search</button>
+
+    <table border="2">
+        <thead>
+            <tr>
+                <th>id</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>course</th>
+                <th>mark</th>
+            </tr>
+        </thead>
+
+        <tbody id="result"></tbody>
+    </table>
+
+    <script>
+
+        function getData() {
+
+            let age = document.getElementById("age").value;
+
+            fetch("fetch.php?age=" + age)
+
+                .then(response => response.json())
+
+                .then(data => {
+
+                    let rows = "";
+
+                    for (let student1 of data) {
+
+                        rows += `
+
+<tr>
+<td>${student1.id}</td>
+<td>${student1.name}</td>
+<td>${student1.age}</td>
+<td>${student1.course}</td>
+<td>${student1.mark}</td>
+</tr>
+
+`;
+
+                    }
+
+                    document.getElementById("result").innerHTML = rows;
+
+                });
+
+        }
+
+    </script>
+
+</body>
+
+</html>
